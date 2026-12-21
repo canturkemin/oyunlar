@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oyunlar</title>
+    <meta name="description" content="101 Okey, Blöf, Penaltı ve Dama: tarayıcıda, bilgisayara karşı ya da arkadaşlarınla online.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎲</text></svg>">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            min-height: 100vh;
+            font-family: "Segoe UI", system-ui, sans-serif;
+            color: #eef6fb;
+            background: radial-gradient(circle at 50% 30%, #1f7a99, #0d3d55 75%) fixed;
+        }
+        main { max-width: 720px; margin: 0 auto; padding: 40px 16px; text-align: center; }
+        h1 { font-size: clamp(44px, 13vw, 72px); letter-spacing: 3px; }
+        .sub { opacity: .8; margin-bottom: 28px; }
+
+        .games { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+        .game {
+            display: flex; flex-direction: column; align-items: center; gap: 6px;
+            padding: 20px 12px; border-radius: 20px;
+            color: inherit; text-decoration: none;
+            background: #ffffff12; border: 1px solid #ffffff2a;
+            transition: transform .15s, background .15s, border-color .15s;
+        }
+        .game:hover, .game:focus-visible { transform: translateY(-4px); background: #ffffff20; border-color: #ffca57; }
+        .game:focus-visible { outline: 2px solid #ffca57; outline-offset: 2px; }
+        .game strong { font-size: 24px; }
+        .game > span { font-size: 14px; opacity: .85; line-height: 1.4; }
+
+        .art { height: 92px; display: flex; align-items: center; justify-content: center; margin-bottom: 6px; }
+        .tile, .card {
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; box-shadow: 0 4px 10px #0006;
+        }
+        .tile { width: 40px; height: 58px; margin: 0 2px; border-radius: 7px; background: #f8efd9; font-size: 28px; }
+        .card { width: 50px; height: 72px; margin: 0 -5px; border-radius: 7px; background: #fff; font-size: 26px; }
+        .card:first-child { transform: rotate(-12deg); }
+        .card:last-child { transform: rotate(12deg); }
+        .card.back { z-index: 1; color: #ffca57; background: #8f2436; border: 3px solid #fff; }
+        .red { color: #c8202f; } .black { color: #1b1b1b; } .blue { color: #1c5fb8; }
+        .goal {
+            width: 124px; height: 72px; position: relative;
+            border: 5px solid #fff; border-bottom: 0;
+            background:
+                repeating-linear-gradient(0deg, #ffffff40 0 1px, transparent 1px 11px),
+                repeating-linear-gradient(90deg, #ffffff40 0 1px, transparent 1px 11px);
+        }
+        .goal span { position: absolute; right: 10px; top: 6px; font-size: 26px; line-height: 1; }
+        .board {
+            width: 88px; height: 88px; border-radius: 6px; box-shadow: 0 4px 10px #0006;
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            background: repeating-conic-gradient(#8a5a36 0 25%, #edd3ac 0 50%) 22px 0 / 44px 44px;
+        }
+        .board i { width: 16px; height: 16px; margin: 3px; border-radius: 50%; background: #1d1d1d; border: 1px solid #0008; }
+        .board i.w { background: #fff; }
+
+        @media (prefers-reduced-motion: reduce) { .game { transition: none; } .game:hover, .game:focus-visible { transform: none; } }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Oyunlar</h1>
+        <p class="sub">Bilgisayara karşı ya da arkadaşlarınla online</p>
+
+        <nav class="games" aria-label="Oyunlar">
+            <a class="game" href="https://101-okey.canturkkemin.workers.dev/">
+                <div class="art" aria-hidden="true"><b class="tile red">1</b><b class="tile black">0</b><b class="tile blue">1</b></div>
+                <strong>101 Okey</strong>
+                <span>Okey taşlarıyla, 4 kişilik</span>
+            </a>
+            <a class="game" href="https://blof.canturkkemin.workers.dev/">
+                <div class="art" aria-hidden="true"><b class="card black">♠</b><b class="card back">?</b><b class="card red">♥</b></div>
+                <strong>Blöf</strong>
+                <span>İskambil kâğıdıyla, 4 kişilik</span>
+            </a>
+            <a class="game" href="https://penalti.canturkkemin.workers.dev/">
+                <div class="art" aria-hidden="true"><div class="goal"><span>⚽</span></div></div>
+                <strong>Penaltı</strong>
+                <span>Penaltı atışları, 2 kişilik</span>
+            </a>
+            <a class="game" href="https://dama.canturkkemin.workers.dev/">
+                <div class="art" aria-hidden="true"><div class="board"><i style="grid-area:1/1"></i><i style="grid-area:1/3"></i><i style="grid-area:2/2"></i><i class="w" style="grid-area:3/3"></i><i class="w" style="grid-area:4/2"></i><i class="w" style="grid-area:4/4"></i></div></div>
+                <strong>Dama</strong>
+                <span>Rus ve Türk daması, 2 kişilik</span>
+            </a>
+        </nav>
+    </main>
+</body>
+</html>
